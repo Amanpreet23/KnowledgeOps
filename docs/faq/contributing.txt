@@ -5,6 +5,7 @@ FAQ: Contributing code
 .. _new-contributors-faq:
 
 How can I get started contributing code to Django?
+check it here
 ==================================================
 
 Thanks for asking! We've written an entire document devoted to this question.

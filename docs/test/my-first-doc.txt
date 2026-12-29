@@ -1,0 +1,11 @@
+It holds the code for the upload endpoint, POST /admin/documents, which lets an admin upload a .txt file through the API. It was never meant to be a file you keep. It's a block of code to copy into your existing routes file (routes/knowledgebase_routes.py), next to the list, detail and status routes. I put it in a separate file only so it was easy to hand over, and the note at the top of it says the same.
+
+What's inside
+validate_doc_path checks the target path (allowed characters, .txt only, no ../, no excluded folders), so an admin can't write files outside the docs folder.
+_target and _write_atomic work out where the file goes on disk and write it safely, so a crash can't leave a half-written file.
+upload_document, the actual route, which does the following:
+Validates the path and the file (size, text only, not empty, produces chunks).
+Rejects duplicates with 409.
+Creates the documents row with status pending.
+Saves the file to DOCS_DIR.
+Queues the document for the background worke
